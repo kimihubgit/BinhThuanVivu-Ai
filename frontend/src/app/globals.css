@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "./topthaibinh.css";
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam-pro), "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-be-vietnam-pro), "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0f1a14;
+  --color-muted: #5f6d64;
+  --color-line: #e4e9e5;
+  --color-paper: #f4f6f4;
+  --color-rice: #166534;
+  --color-rice-dark: #0f4f28;
+  --color-rice-soft: #eaf2ec;
+  --color-gold: #f2b33d;
+  --color-gold-soft: #f2c77e;
+  --color-night: #07120d;
+}
+
+:root {
+  --ink: #0f1a14;
+  --muted: #5f6d64;
+  --line: #e4e9e5;
+  --paper: #f4f6f4;
+  --rice: #166534;
+  --green: #166534;
+  --green-soft: #eaf2ec;
+  --gold: #f2b33d;
+  --gold-soft: #f2c77e;
+  --night: #07120d;
+  --wrap: 90vw;
+  --sans: var(--font-be-vietnam-pro), "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-be-vietnam-pro), "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #0f1a14;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  width: 90vw;
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+@keyframes zoom {
+  0% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.font-serif {
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+/* Fanned hotel cards scroll-scrubbed & hover animation */
+.fan-card {
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+@media (min-width: 640px) {
+  .fan-card:hover {
+    z-index: 30 !important;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+    transform: translateX(var(--fx, 0px)) translateY(calc(var(--fy, 0px) - 28px)) rotate(0deg) scale(1.07) !important;
+  }
+}
+
+@keyframes floatTag {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.fan-tag-anim {
+  animation: floatTag 4s ease-in-out infinite;
+}
+
