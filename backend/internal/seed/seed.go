@@ -67,7 +67,7 @@ func Run(ctx context.Context, store *db.Store) error {
 
 func defaultPlaces() []models.Place {
 	now := time.Now().UTC()
-	return []models.Place{
+	base := []models.Place{
 		// ==================== ĂN UỐNG ====================
 		{
 			Slug:        "lau-tha-seahorse-mui-ne",
@@ -974,6 +974,7 @@ func defaultPlaces() []models.Place {
 			CreatedAt: now.AddDate(0, 0, -21),
 		},
 	}
+	return append(base, extraFoodPlaces(now)...)
 }
 
 func defaultReviews() []models.Review {

@@ -75,7 +75,7 @@ export default function CategoryExplorer({
     );
   };
 
-  // Build filter pills: for an-uong use actual specialties like topthaibinh.vn, otherwise subcategories
+  // Build filter pills: for an-uong use exact 4 specialties (8+8+8+6 = 30) like topthaibinh.vn
   const filterPills = useMemo(() => {
     if (meta.slug === "an-uong") {
       const specs = ["Lẩu thả", "Bánh căn", "Răng mực nướng", "Bánh quai vạc"];
@@ -90,11 +90,6 @@ export default function CategoryExplorer({
               p.name.toLowerCase().includes(sp.toLowerCase())
           ).length,
         })),
-        {
-          value: "hai-san",
-          label: "Hải sản",
-          count: initialPlaces.filter((p) => p.subcategory === "hai-san").length,
-        },
       ];
     }
 
@@ -357,18 +352,18 @@ export default function CategoryExplorer({
                 id="top-h"
                 className="mt-2 font-serif text-[clamp(28px,3.4vw,44px)] leading-tight font-medium tracking-tight"
               >
-                {initialPlaces.length} {meta.noun}{" "}
-                <i style={{ color: "var(--acc)" }}>nổi bật nhất</i>
+                {Math.min(9, initialPlaces.length)} {meta.noun}{" "}
+                <i style={{ color: "var(--acc)" }}>mới nhất</i>
               </h2>
             </div>
             <p className="max-w-sm text-sm text-muted">
-              Bài được kiểm chứng thực tế bởi người địa phương. Chọn lọc theo
-              chất lượng, không xếp hạng theo quảng cáo.
+              Bài mới đăng hiện trước. Muốn xem theo điểm kiểm tra, chọn «Xếp
+              hạng».
             </p>
           </div>
 
           <div className="grid auto-rows-[270px] gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {initialPlaces.slice(0, 5).map((place, idx) => (
+            {initialPlaces.slice(0, 9).map((place, idx) => (
               <div
                 key={place.slug}
                 className={idx === 0 ? "sm:col-span-2 sm:row-span-2" : ""}
